@@ -1,0 +1,342 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Chipap | Luthier{% endblock %}
+{% block favicon %}<link rel="icon" type="image/png" href="{% static 'img/logos/luthier.png' %}" />{% endblock %}
+{% block pwa %}
+<link rel="manifest" href="{% static 'pwa/manifest-luthier.json' %}" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Luthier" />
+<link rel="apple-touch-icon" href="{% static 'img/logos/luthier.png' %}" />
+{% endblock %}
+{% block body_class %}is-app-page{% endblock %}
+{% block og_tags %}
+<meta property="og:type" content="website" />
+<meta property="og:url" content="{{ request.build_absolute_uri }}" />
+<meta property="og:title" content="Luthier — Calculadora de trastes | Chipap" />
+<meta property="og:description" content="Calculá la distancia exacta de cada traste desde el tiro y descargá el plano 1:1 para imprimir." />
+<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/logos/luthier.png' %}" />
+<meta property="og:image:alt" content="Luthier" />
+{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/luthier.css' %}?v=20260629e" />
+{% endblock %}
+
+{% block content %}
+<section class="lu-scene">
+  <div class="lu-wrap">
+
+    <!-- Breadcrumb -->
+    <div class="lu-bc">
+      <span><span class="lu-bc-sys">// SISTEMAS</span> / luthier</span>
+      <a href="/#sistemas" class="lu-bc-back">&larr; volver a sistemas</a>
+    </div>
+
+    <!-- ── Panel dorado ──────────────────────────────────────────── -->
+    <div class="lu-panel">
+
+      <!-- Header del panel -->
+      <div class="lu-ph">
+        <div class="lu-ph-left">
+          <div class="lu-ph-icon">
+            <picture>
+              <source srcset="{% static 'img/apps/luthier/logos/luthier_logo_transparente.webp' %}" type="image/webp">
+              <img src="{% static 'img/apps/luthier/logos/luthier_logo_transparente.png' %}" width="32" height="32" alt="Luthier" style="display:block;object-fit:contain;">
+            </picture>
+          </div>
+          <div>
+            <h1 class="lu-ph-title">Luthier</h1>
+            <div class="lu-ph-sub">calculadora de trastes &middot; plano 1:1 para imprimir</div>
+          </div>
+        </div>
+        <div class="lu-ph-badge">
+          <span class="lu-ph-dot"></span>C&Aacute;LCULO EXACTO
+        </div>
+      </div>
+
+      <!-- Controles -->
+      <form class="lu-controls" method="post" action="">
+        {% csrf_token %}
+
+        <div>
+          <div class="lu-ctrl-label">INSTRUMENTO</div>
+          <div class="lu-instr-btns" role="group" aria-label="Preset de instrumento">
+            <button type="button" class="lu-instr-btn" data-tiro="650" data-trastes="19">Guitarra</button>
+            <button type="button" class="lu-instr-btn" data-tiro="648" data-trastes="22">El&eacute;ctrica</button>
+            <button type="button" class="lu-instr-btn" data-tiro="864" data-trastes="20">Bajo</button>
+            <button type="button" class="lu-instr-btn" data-tiro="430" data-trastes="18">Ukulele</button>
+          </div>
+        </div>
+
+        <div class="lu-ctrl-params">
+          <div class="lu-ctrl-label">PAR&Aacute;METROS</div>
+          <div class="lu-param-row">
+            <div class="lu-param-field lu-param-field-dark">
+              <span class="lu-param-label">TIRO</span>
+              {{ form.tiro }}
+            </div>
+            <div class="lu-param-field">
+              <span class="lu-param-label">TRASTES</span>
+              {{ form.trastes }}
+            </div>
+            <div class="lu-param-field">
+              <span class="lu-param-label">UNIDAD</span>
+              {{ form.unidad }}
+            </div>
+          </div>
+          {% if form.errors %}
+          <div class="lu-field-errors">
+            {% for field_errors in form.errors.values %}{% for error in field_errors %}<span>{{ error }}</span>{% endfor %}{% endfor %}
+          </div>
+          {% endif %}
+        </div>
+
+        <button class="lu-calc-btn" type="submit">Calcular trastes</button>
+      </form>
+
+      <!-- Grid: octava + plano -->
+      <div class="lu-pgrid">
+
+        <!-- Tarjeta octava -->
+        <div class="lu-card-inner">
+          <div class="lu-card-kicker">TRASTE 12 &middot; OCTAVA</div>
+          <div class="lu-octave-num">
+            <span class="lu-big-num">{% if params %}{{ params.traste_12_dist }}{% else %}&ndash;{% endif %}</span>
+            <span class="lu-big-unit">{% if params %}{{ params.unidad }}{% else %}mm{% endif %}</span>
+          </div>
+          <div class="lu-octave-eq">= tiro / 2 &middot; punto de octava exacto</div>
+
+          <div class="lu-ministats">
+            <div class="lu-ministat">
+              <div class="lu-ministat-label">TIRO TOTAL</div>
+              <div class="lu-ministat-val">{% if params %}{{ params.tiro_fmt }} {{ params.unidad }}{% else %}&ndash;{% endif %}</div>
+            </div>
+            <div class="lu-ministat">
+              <div class="lu-ministat-label">TRASTES</div>
+              <div class="lu-ministat-val">{% if params %}{{ params.trastes }} &middot; libres{% else %}&ndash;{% endif %}</div>
+            </div>
+          </div>
+
+          <div class="lu-metalist">
+            <div class="lu-meta-row">
+              <span>Instrumento</span>
+              <strong>{% if params %}{{ params.instrumento }}{% else %}&ndash;{% endif %}</strong>
+            </div>
+            <div class="lu-meta-row">
+              <span>Constante &#x00B9;&#x00B2;&#x221A;2</span>
+              <strong class="lu-mono">17,817</strong>
+            </div>
+            <div class="lu-meta-row">
+              <span>Unidad</span>
+              <strong>{% if params %}{% if params.unidad == "mm" %}Mil&iacute;metros{% else %}Pulgadas{% endif %}{% else %}Mil&iacute;metros{% endif %}</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta plano del diapasón -->
+        <div class="lu-card-inner">
+          <div class="lu-plan-header">
+            <div>
+              <div class="lu-card-kicker">PLANO DEL DIAPAS&Oacute;N</div>
+              <div class="lu-plan-title">Posici&oacute;n de trastes</div>
+            </div>
+            <span class="lu-scale-badge">escala 1:1</span>
+          </div>
+
+          <div class="lu-plan-svg-wrap">
+            <svg viewBox="0 0 760 160" width="100%" style="display:block" role="img" aria-label="Plano del diapasón">
+              <rect x="16" y="18" width="726" height="120" rx="8" fill="rgba(243,231,203,0.08)" stroke="rgba(243,231,203,0.22)" stroke-width="1"/>
+              <rect x="16" y="18" width="6" height="120" rx="2" fill="#f3e7cb"/>
+              {% if plan_data %}
+                {% for fret in plan_data.frets %}
+                <rect x="{{ fret.x }}" y="18" width="{% if fret.is_12 %}4{% else %}2.4{% endif %}" height="120" fill="{% if fret.is_12 %}#f0832e{% else %}rgba(243,231,203,0.82){% endif %}"/>
+                <text x="{{ fret.x }}" y="13" fill="{% if fret.is_12 %}#ffce9c{% else %}rgba(255,255,255,0.7){% endif %}" font-size="9.5" font-family="Space Mono, monospace" text-anchor="middle">{{ fret.n }}</text>
+                {% endfor %}
+                {% for marker in plan_data.markers %}
+                  {% if marker.is_double %}
+                <circle cx="{{ marker.x }}" cy="62" r="6" fill="rgba(243,231,203,0.55)"/>
+                <circle cx="{{ marker.x }}" cy="96" r="6" fill="rgba(243,231,203,0.55)"/>
+                  {% else %}
+                <circle cx="{{ marker.x }}" cy="79" r="6" fill="rgba(243,231,203,0.5)"/>
+                  {% endif %}
+                {% endfor %}
+              {% endif %}
+            </svg>
+          </div>
+
+          <div class="lu-plan-legend">
+            <span class="lu-legend-item"><span class="lu-legend-fret"></span>Traste</span>
+            <span class="lu-legend-item"><span class="lu-legend-dot"></span>Marcador</span>
+            <span class="lu-legend-item"><span class="lu-legend-oct"></span>Octava &middot; 12</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── Tarjeta de resultados ───────────────────────────────── -->
+    {% if tabla_display %}
+    <div class="lu-results-card">
+      <div class="lu-rc-head">
+        <div>
+          <div class="lu-rc-kicker">RESULTADO</div>
+          <h2 class="lu-rc-title">Posiciones de trastes</h2>
+        </div>
+        <div class="lu-exports">
+          <a class="lu-export-outline" download
+             href="{% url 'luthier:pdf' %}?tiro={{ params.tiro_url }}&amp;trastes={{ params.trastes }}&amp;unidad={{ params.unidad }}&amp;tipo=plano-hoja">
+            <span class="lu-exp-main">&darr; Plano 1:1 &middot; una hoja</span>
+            <span class="lu-exp-sub">papel continuo &middot; 1 p&aacute;gina</span>
+          </a>
+          <a class="lu-export-outline" download
+             href="{% url 'luthier:pdf' %}?tiro={{ params.tiro_url }}&amp;trastes={{ params.trastes }}&amp;unidad={{ params.unidad }}&amp;tipo=plano-paginas">
+            <span class="lu-exp-main">&darr; Plano 1:1 &middot; varias A4</span>
+            <span class="lu-exp-sub">mosaico para ensamblar</span>
+          </a>
+          <a class="lu-export-solid" download
+             href="{% url 'luthier:pdf' %}?tiro={{ params.tiro_url }}&amp;trastes={{ params.trastes }}&amp;unidad={{ params.unidad }}&amp;tipo=tabla">
+            <span class="lu-exp-main">&darr; Tabla PDF</span>
+            <span class="lu-exp-sub">{{ params.trastes }} posiciones</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lu-tablehead">
+        <span>#</span>
+        <span>DIST. A CEJUELA</span>
+        <span>TAMA&Ntilde;O TRASTE</span>
+        <span>DIST. AL PUENTE</span>
+      </div>
+
+      {% for row in tabla_display %}
+      <div class="lu-tablerow{% if row.traste == 12 %} lu-row-12{% endif %}">
+        <span class="lu-td-n">{{ row.traste }}{% if row.traste == 12 %} &middot;8{% endif %}</span>
+        <span class="lu-td-main">{{ row.dist_cejuela }} {{ params.unidad }}</span>
+        <span class="lu-td-muted">{{ row.tamano }}</span>
+        <span class="lu-td-muted">{{ row.dist_puente }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- ── Barra cálculo completado ───────────────────────────── -->
+    <div class="lu-compbar{% if not params %} lu-compbar-idle{% endif %}">
+      <div class="lu-compbar-left">
+        <span class="{% if params %}lu-dot-green{% else %}lu-dot-idle{% endif %}"></span>
+        {% if params %}
+        <span class="lu-compbar-text">C&aacute;lculo completado &mdash; {{ params.trastes }} trastes &middot; tiro {{ params.tiro_fmt }} {{ params.unidad }}</span>
+        {% else %}
+        <span class="lu-compbar-text">Ingres&aacute; tiro y trastes para calcular</span>
+        {% endif %}
+      </div>
+      <a href="#lu-tech" class="lu-compbar-btn">Ver detalle t&eacute;cnico &rarr;</a>
+    </div>
+
+    <!-- ── Stack y arquitectura ───────────────────────────────── -->
+    <section class="lu-tech" id="lu-tech">
+      <div class="lu-tech-kicker">DETALLE T&Eacute;CNICO</div>
+      <h2 class="lu-tech-title">Stack y arquitectura</h2>
+      <p class="lu-tech-intro">Lo que hay detr&aacute;s: c&aacute;lculo de precisi&oacute;n, generaci&oacute;n de SVG, exportaci&oacute;n PDF a escala real y un pipeline stateless que resuelve todo en un &uacute;nico request.</p>
+
+      <!-- Pipeline -->
+      <div class="lu-pipe">
+        <div class="lu-pipe-wrap">
+          <div class="lu-pipe-group">
+            <div class="lu-pipe-node">
+              <span class="lu-pipe-badge lu-badge-gold">POST</span>
+              <strong>Form</strong>
+              <span>tiro + trastes + unidad</span>
+            </div>
+            <span class="lu-pipe-arrow" aria-hidden="true">&rarr;</span>
+          </div>
+          <div class="lu-pipe-group">
+            <div class="lu-pipe-node">
+              <span class="lu-pipe-badge lu-badge-gold">py</span>
+              <strong>calculo.py</strong>
+              <span>tabla de distancias</span>
+            </div>
+            <span class="lu-pipe-arrow" aria-hidden="true">&rarr;</span>
+          </div>
+          <div class="lu-pipe-group">
+            <div class="lu-pipe-node">
+              <span class="lu-pipe-badge lu-badge-gold">svg</span>
+              <strong>diagrama.py</strong>
+              <span>SVG vectorial</span>
+            </div>
+            <span class="lu-pipe-arrow" aria-hidden="true">&rarr;</span>
+          </div>
+          <div class="lu-pipe-group">
+            <div class="lu-pipe-node">
+              <span class="lu-pipe-badge lu-badge-gold">pdf</span>
+              <strong>pdf.py</strong>
+              <span>3 tipos de PDF</span>
+            </div>
+            <span class="lu-pipe-arrow" aria-hidden="true">&rarr;</span>
+          </div>
+          <div class="lu-pipe-node lu-pipe-node-out">
+            <span class="lu-pipe-badge lu-badge-orange">HTTP</span>
+            <strong>Response</strong>
+            <span>todo en un request</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjetas técnicas -->
+      <div class="lu-tcards">
+
+        <div class="lu-tcard">
+          <div class="lu-tcard-kicker">BACKEND</div>
+          <h3 class="lu-tcard-title">Django 4.2 &mdash; sin base de datos</h3>
+          <p class="lu-tcard-desc">Arquitectura stateless pura: cada POST recalcula todo desde cero. Tres capas de servicios desacopladas, cada una con responsabilidad &uacute;nica.</p>
+          <div class="lu-arch-item">
+            <strong>services/calculo.py</strong>
+            <span>Algoritmo iterativo con la constante &#x00B9;&#x00B2;&#x221A;2 (17,817). Produce la tabla de distancias traste a traste.</span>
+          </div>
+          <div class="lu-arch-item">
+            <strong>services/diagrama.py</strong>
+            <span>Convierte la tabla en coordenadas SVG normalizadas. Maneja cuerdas, marcadores y escala proporcional.</span>
+          </div>
+          <div class="lu-arch-item">
+            <strong>services/pdf.py</strong>
+            <span>Tres modos: tabla A4, plano 1:1 en hoja ISO autom&aacute;tica (A4&rarr;A0) y plano 1:1 multi-hoja A4 con marcas de ensamblado.</span>
+          </div>
+        </div>
+
+        <div class="lu-tcards-right">
+          <div class="lu-tcard">
+            <div class="lu-tcard-kicker">GENERACI&Oacute;N DE PDF</div>
+            <h3 class="lu-tcard-title">ReportLab 4 &mdash; escala 1:1</h3>
+            <p class="lu-tcard-desc">Los planos se calculan en mil&iacute;metros reales y se convierten a puntos tipogr&aacute;ficos (1 mm = 72/25,4 pt). El tama&ntilde;o de hoja se selecciona autom&aacute;ticamente (A4&rarr;A0) seg&uacute;n el tiro.</p>
+            <div class="lu-tcard-sublabel">PLANO MULTI-HOJA</div>
+            <ul class="lu-tcard-list">
+              <li>Se divide el tiro en segmentos que entran en A4</li>
+              <li>Cada hoja incluye zona de superposici&oacute;n para pegar</li>
+              <li>Marcas CORTAR y PEGAR en cada junta</li>
+              <li>Regla de 100 mm de verificaci&oacute;n en hoja 1</li>
+            </ul>
+          </div>
+          <div class="lu-tcard">
+            <div class="lu-tcard-kicker">FRONTEND</div>
+            <h3 class="lu-tcard-title">SVG generado en servidor + CSS</h3>
+            <p class="lu-tcard-desc">El diapas&oacute;n es SVG inline renderizado desde coordenadas calculadas en Python. Fondos en madera (8 variantes PNG), selecci&oacute;n aleatoria por JS. Paleta definida con custom properties CSS.</p>
+            <div class="lu-tech-chips">
+              <span>Django Templates</span>
+              <span>SVG inline</span>
+              <span>CSS custom props</span>
+              <span>Vanilla JS</span>
+              <span>ReportLab 4</span>
+              <span>Bootstrap 5</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/luthier.js' %}?v=20260615"></script>
+{% endblock %}
