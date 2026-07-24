@@ -43,7 +43,7 @@ _FRET_IMG_HALF = _FRET_IMG_H / 2
 
 
 def _fmt(v: float) -> str:
-    """Format float as dot-decimal string — never locale-formatted."""
+    """Format float as dot-decimal string - never locale-formatted."""
     return f"{v:.1f}"
 
 

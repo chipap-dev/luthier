@@ -1,4 +1,4 @@
-# Luthier — Fret Calculator
+# Luthier - Fret Calculator
 
 A Django app that calculates fret positions for string instruments and generates print-ready 1:1 scale PDF plans.
 

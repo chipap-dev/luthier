@@ -130,7 +130,7 @@ def _draw_header_varias(c, lx, top_rl, tiro, unidad, trastes,
     y, lh = top_rl, 13
     c.setFillColor(colors.black)
     c.setFont("Helvetica-Bold", 11)
-    c.drawString(lx, y, f"Plano 1:1 — Página {page_i}/{page_n}")
+    c.drawString(lx, y, f"Plano 1:1 - Página {page_i}/{page_n}")
     y -= lh
     c.setFont("Helvetica", 10)
     c.drawString(lx, y, f"Tiro: {_fmt2(tiro)} | Unidad: {unidad} | Trastes: {trastes}")
@@ -158,8 +158,8 @@ def _draw_segment(c, lx, canvas_top, canvas_w_mm,
                    include_nut, include_ruler, show_cut, show_glue):
     """
     Draw one fingerboard segment.
-      lx           — left edge of the canvas on the page (RL units)
-      canvas_top   — RL y of the canvas top
+      lx           - left edge of the canvas on the page (RL units)
+      canvas_top   - RL y of the canvas top
     All y values inside the canvas are computed as:
       rl_y = canvas_top - mm_from_top * MM
     """
