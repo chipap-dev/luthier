@@ -13,13 +13,13 @@
 {% block og_tags %}
 <meta property="og:type" content="website" />
 <meta property="og:url" content="{{ request.build_absolute_uri }}" />
-<meta property="og:title" content="Luthier — Calculadora de trastes | Chipap" />
+<meta property="og:title" content="Luthier - Calculadora de trastes | Chipap" />
 <meta property="og:description" content="Calculá la distancia exacta de cada traste desde el tiro y descargá el plano 1:1 para imprimir." />
 <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/logos/luthier.png' %}" />
 <meta property="og:image:alt" content="Luthier" />
 {% endblock %}
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/luthier.css' %}?v=20260629e" />
+<link rel="stylesheet" href="{% static 'css/luthier.css' %}?v=20260723d" />
 {% endblock %}
 
 {% block content %}
@@ -29,7 +29,22 @@
     <!-- Breadcrumb -->
     <div class="lu-bc">
       <span><span class="lu-bc-sys">// SISTEMAS</span> / luthier</span>
-      <a href="/#sistemas" class="lu-bc-back">&larr; volver a sistemas</a>
+      <div class="lu-bc-right">
+        <a href="#lu-tech" class="lu-bc-tech" title="Ver ficha técnica" aria-label="Ver ficha técnica">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none"/></svg>
+          <span class="lu-bc-label">ver ficha técnica</span>
+        </a>
+        <span class="lu-bc-sep" aria-hidden="true">&middot;</span>
+        <a href="https://github.com/chipap-dev/luthier" class="lu-bc-tech" target="_blank" rel="noopener" title="Ver el código en GitHub" aria-label="Ver el código en GitHub">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span class="lu-bc-label">ver el código en GitHub</span>
+        </a>
+        <span class="lu-bc-sep" aria-hidden="true">&middot;</span>
+        <a href="/#sistemas" class="lu-bc-back" title="Volver a sistemas" aria-label="Volver a sistemas">
+          <span aria-hidden="true">&larr;</span>
+          <span class="lu-bc-label">volver a sistemas</span>
+        </a>
+      </div>
     </div>
 
     <!-- ── Panel dorado ──────────────────────────────────────────── -->
@@ -49,8 +64,22 @@
             <div class="lu-ph-sub">calculadora de trastes &middot; plano 1:1 para imprimir</div>
           </div>
         </div>
-        <div class="lu-ph-badge">
-          <span class="lu-ph-dot"></span>C&Aacute;LCULO EXACTO
+        <div class="lu-ph-actions">
+          <div class="lu-share" id="lu-share">
+            <button type="button" class="lu-share-btn" id="lu-share-btn" aria-haspopup="true" aria-expanded="false"
+                    data-share-text="Calculadora de trastes para luthier{% if params %} — {{ params.instrumento }} · tiro {{ params.tiro_fmt }} {{ params.unidad }}{% endif %}"
+                    aria-label="Compartir" title="Compartir">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"/><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"/></svg>
+              <span>Compartir</span>
+            </button>
+            <div class="lu-share-menu" id="lu-share-menu" hidden>
+              <button type="button" class="lu-share-item" id="lu-share-copy">Copiar enlace</button>
+              <a class="lu-share-item" id="lu-share-wa" target="_blank" rel="noopener" href="#">Compartir por WhatsApp</a>
+            </div>
+          </div>
+          <div class="lu-ph-badge">
+            <span class="lu-ph-dot"></span>C&Aacute;LCULO EXACTO
+          </div>
         </div>
       </div>
 
@@ -224,7 +253,7 @@
       <div class="lu-compbar-left">
         <span class="{% if params %}lu-dot-green{% else %}lu-dot-idle{% endif %}"></span>
         {% if params %}
-        <span class="lu-compbar-text">C&aacute;lculo completado &mdash; {{ params.trastes }} trastes &middot; tiro {{ params.tiro_fmt }} {{ params.unidad }}</span>
+        <span class="lu-compbar-text">C&aacute;lculo completado - {{ params.trastes }} trastes &middot; tiro {{ params.tiro_fmt }} {{ params.unidad }}</span>
         {% else %}
         <span class="lu-compbar-text">Ingres&aacute; tiro y trastes para calcular</span>
         {% endif %}
@@ -286,7 +315,7 @@
 
         <div class="lu-tcard">
           <div class="lu-tcard-kicker">BACKEND</div>
-          <h3 class="lu-tcard-title">Django 4.2 &mdash; sin base de datos</h3>
+          <h3 class="lu-tcard-title">Django 4.2 - sin base de datos</h3>
           <p class="lu-tcard-desc">Arquitectura stateless pura: cada POST recalcula todo desde cero. Tres capas de servicios desacopladas, cada una con responsabilidad &uacute;nica.</p>
           <div class="lu-arch-item">
             <strong>services/calculo.py</strong>
@@ -305,7 +334,7 @@
         <div class="lu-tcards-right">
           <div class="lu-tcard">
             <div class="lu-tcard-kicker">GENERACI&Oacute;N DE PDF</div>
-            <h3 class="lu-tcard-title">ReportLab 4 &mdash; escala 1:1</h3>
+            <h3 class="lu-tcard-title">ReportLab 4 - escala 1:1</h3>
             <p class="lu-tcard-desc">Los planos se calculan en mil&iacute;metros reales y se convierten a puntos tipogr&aacute;ficos (1 mm = 72/25,4 pt). El tama&ntilde;o de hoja se selecciona autom&aacute;ticamente (A4&rarr;A0) seg&uacute;n el tiro.</p>
             <div class="lu-tcard-sublabel">PLANO MULTI-HOJA</div>
             <ul class="lu-tcard-list">
@@ -338,5 +367,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'js/luthier.js' %}?v=20260615"></script>
+<script src="{% static 'js/luthier.js' %}?v=20260723a"></script>
 {% endblock %}

@@ -45,7 +45,28 @@
   color: var(--lu-gray);
 }
 .lu-bc-sys  { color: var(--lu-orange); font-weight: 700; }
-.lu-bc-back { color: var(--lu-text-gold); font-weight: 700; text-decoration: none; }
+.lu-bc-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lu-bc-tech {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--lu-gray);
+  text-decoration: none;
+}
+.lu-bc-tech:hover { color: var(--lu-text-gold); text-decoration: underline; }
+.lu-bc-sep { color: var(--lu-gray); opacity: .5; }
+.lu-bc-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--lu-text-gold);
+  font-weight: 700;
+  text-decoration: none;
+}
 .lu-bc-back:hover { text-decoration: underline; }
 
 /* ── Panel dorado ──────────────────────────────────────── */
@@ -111,6 +132,37 @@
   background: var(--lu-green);
   flex-shrink: 0;
 }
+
+/* ── Compartir ─────────────────────────────────────────── */
+.lu-ph-actions { display: flex; align-items: center; gap: 10px; }
+.lu-share { position: relative; }
+.lu-share-btn {
+  display: flex; align-items: center; gap: 6px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; letter-spacing: .5px;
+  color: #eafff1;
+  background: rgba(40,28,6,.28);
+  padding: 7px 13px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background .12s, color .12s;
+}
+.lu-share-btn:hover, .lu-share-btn[aria-expanded="true"] {
+  background: rgba(40,28,6,.44);
+  color: #ffffff;
+}
+.lu-share-menu {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 20;
+  min-width: 200px; background: #ffffff; border: 1px solid rgba(0,0,0,.08);
+  border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.18); padding: 6px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.lu-share-item {
+  display: block; width: 100%; text-align: left; padding: 8px 10px; border-radius: 6px;
+  font-size: 13px; color: #23262b; text-decoration: none; background: none; border: none;
+  cursor: pointer;
+}
+.lu-share-item:hover { background: #f0f2f4; color: #b4472c; }
 
 /* ── Controles ─────────────────────────────────────────── */
 .lu-controls {
@@ -823,13 +875,18 @@
   .lu-pipe-group     { flex: 1 1 auto; width: 100%; flex-direction: column; align-items: stretch; }
   .lu-pipe-arrow     { transform: rotate(90deg); align-self: center; padding: 4px 0; }
   .lu-pipe-node-out  { align-self: stretch; }
-  .lu-bc             { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .lu-bc             { flex-wrap: wrap; gap: 8px; }
+  .lu-bc-right       { flex-wrap: wrap; gap: 14px; }
+  .lu-bc-label       { display: none; }
   .lu-tablehead,
   .lu-tablerow       { padding-left: 12px; padding-right: 12px; }
 }
 @media (max-width: 480px) {
   .lu-big-num        { font-size: 46px !important; }
   .lu-ph-title       { font-size: 26px; }
+  /* Compartir: solo icono, sin texto, para que entre junto al badge */
+  .lu-share-btn span { display: none; }
+  .lu-share-btn      { padding: 7px 9px; }
   /* tarjeta octava: reduce padding y fuentes para pantallas angostas */
   .lu-card-inner     { padding: 18px 14px; }
   .lu-meta-row span  { font-size: 13px; }
