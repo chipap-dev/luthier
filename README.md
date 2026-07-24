@@ -1,6 +1,6 @@
 # Luthier - Fret Calculator
 
-A Django app that calculates fret positions for string instruments and generates print-ready 1:1 scale PDF plans.
+A Django app that calculates precise fret positions for string instruments and generates print-ready, 1:1 scale PDF plans.
 
 **No database. No configuration. Clone and run.**
 
@@ -19,32 +19,11 @@ A Django app that calculates fret positions for string instruments and generates
 
 ## Run locally
 
-**Linux / Mac:**
 ```bash
 git clone https://github.com/chipap-dev/luthier.git
 cd luthier
 python -m venv venv
-source venv/bin/activate
-pip install -r requirements_luthier.txt
-python manage_luthier.py runserver
-```
-
-**Windows (Git Bash):**
-```bash
-git clone https://github.com/chipap-dev/luthier.git
-cd luthier
-python -m venv venv
-source venv/Scripts/activate
-pip install -r requirements_luthier.txt
-python manage_luthier.py runserver
-```
-
-**Windows (CMD / PowerShell):**
-```bat
-git clone https://github.com/chipap-dev/luthier.git
-cd luthier
-python -m venv venv
-venv\Scripts\activate
+source venv/bin/activate      # venv\Scripts\activate on Windows
 pip install -r requirements_luthier.txt
 python manage_luthier.py runserver
 ```
