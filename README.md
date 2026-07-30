@@ -2,6 +2,8 @@
 
 A Django app that calculates precise fret positions for string instruments and generates print-ready, 1:1 scale PDF plans.
 
+Half a millimeter is a real error when building an instrument, and a PDF generated from HTML leaves the final print size up to the browser - so plans are laid out directly in points with ReportLab instead.
+
 **No database. No configuration. Clone and run.**
 
 ---

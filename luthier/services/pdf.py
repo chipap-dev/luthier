@@ -14,7 +14,7 @@ from reportlab.platypus import (
 
 MM = 72.0 / 25.4  # points per mm
 
-# Margins / layout constants (mirror pdf_service.dart)
+# Margins / layout constants
 _M_TABLA = 15.0   # tabla pdf margin
 _M_UNA   = 10.0   # single-sheet plano margin
 _H_UNA   = 40.0   # header height, single-sheet
